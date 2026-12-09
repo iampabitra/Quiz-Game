@@ -1,4 +1,4 @@
-# QuizFiesta! 🎉
+# QuizFiesta! 
 
 A fun, clean, full-stack trivia arcade built with **Python, Django, HTML, CSS, and JavaScript**.
 
