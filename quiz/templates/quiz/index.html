@@ -1,0 +1,398 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizFiesta! — Level-Up Trivia Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'quiz/styles.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" id="brand-home-btn" aria-label="Go to QuizFiesta Lobby">
+        <span class="brand-logo" aria-hidden="true">🎉</span>
+        <span class="brand-text">
+          <strong>QuizFiesta!</strong>
+          <small>Level Up Your Brain</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-pill is-active" data-nav="lobby">🎮 Play Quiz</button>
+        <button type="button" class="nav-pill" data-nav="leaderboard">🏆 Leaderboard</button>
+        <button type="button" class="nav-pill" data-nav="custom">✨ Make Quiz</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="sound-btn" id="sound-toggle-btn" aria-label="Toggle sound effects" title="Toggle sound effects">
+          🔊
+        </button>
+        <button type="button" class="profile-chip" id="open-profile-btn" aria-label="Edit player profile">
+          <span class="profile-avatar" id="header-avatar">🦊</span>
+          <span class="profile-meta">
+            <strong id="header-name">Quiz Explorer</strong>
+            <small id="header-level-pill">Lv. 1 • 0 XP</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- LOBBY VIEW -->
+    <section id="view-lobby" class="view-panel is-active" aria-labelledby="lobby-heading">
+      <div class="hero-banner">
+        <div class="hero-copy">
+          <span class="hero-badge">⚡ Fun • Fast • Endless Levels</span>
+          <h1 id="lobby-heading">Pick your quiz, beat the clock, and <span class="accent-word">level up!</span></h1>
+          <p class="hero-sub">Default 15 questions (or crank it up to 30), choose Easy, Hard, or Difficult, race the countdown timer, and climb the leaderboard.</p>
+        </div>
+
+        <div class="hero-stats-card" id="hero-player-card">
+          <div class="hero-stat-row">
+            <span class="stat-emoji" id="hero-avatar">🦊</span>
+            <div>
+              <div class="stat-title" id="hero-level-title">Curious Sprout 🌱</div>
+              <div class="stat-level">Level <strong id="hero-level-num">1</strong></div>
+            </div>
+          </div>
+          <div class="hero-mini-metrics">
+            <div><strong id="hero-xp">0</strong><span>XP</span></div>
+            <div><strong id="hero-quizzes">0</strong><span>Quizzes</span></div>
+            <div><strong id="hero-acc">0%</strong><span>Accuracy</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1 & 2 CONFIG STRIP -->
+      <div class="config-grid">
+        <section class="panel-card" aria-labelledby="mode-heading">
+          <div class="panel-head">
+            <span class="step-tag">Step 1</span>
+            <h2 id="mode-heading">Choose Difficulty Mode</h2>
+          </div>
+          <div class="mode-cards" role="radiogroup" aria-labelledby="mode-heading">
+            <button type="button" class="mode-card is-selected" data-difficulty="easy" role="radio" aria-checked="true">
+              <span class="mode-icon">🌱</span>
+              <span class="mode-info">
+                <strong>Easy</strong>
+                <small>Warm-up vibes &amp; friendly clues</small>
+              </span>
+            </button>
+            <button type="button" class="mode-card" data-difficulty="hard" role="radio" aria-checked="false">
+              <span class="mode-icon">🔥</span>
+              <span class="mode-info">
+                <strong>Hard</strong>
+                <small>Brain flex &amp; spicy trivia</small>
+              </span>
+            </button>
+            <button type="button" class="mode-card" data-difficulty="difficult" role="radio" aria-checked="false">
+              <span class="mode-icon">💀</span>
+              <span class="mode-info">
+                <strong>Difficult</strong>
+                <small>Boss level big-brain energy</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="size-heading">
+          <div class="panel-head">
+            <span class="step-tag">Step 2</span>
+            <h2 id="size-heading">Questions &amp; Timer</h2>
+          </div>
+          <div class="size-controls">
+            <div class="size-header-row">
+              <label for="question-count-range">Questions: <strong id="question-count-label">15</strong> <span class="muted">(15 default – 30 max)</span></label>
+              <span class="timer-preview-pill" id="timer-preview-pill">⏱️ 1:00 limit</span>
+            </div>
+            <input type="range" id="question-count-range" min="15" max="30" value="15" step="1">
+            <div class="quick-count-row">
+              <button type="button" class="chip-btn is-active" data-count="15">15 Default (1:00)</button>
+              <button type="button" class="chip-btn" data-count="20">20 (1:20)</button>
+              <button type="button" class="chip-btn" data-count="25">25 (1:40)</button>
+              <button type="button" class="chip-btn" data-count="30">30 Max (2:00)</button>
+            </div>
+            <p class="star-hint">⭐ Finish in half the time (e.g. ≤1:00 on 30 Qs) for <strong>5 Speed Stars</strong>, or before time ends for <strong>4 Speed Stars</strong>!</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- STEP 3 CATEGORY SELECTOR -->
+      <section class="panel-card category-section" aria-labelledby="cat-heading">
+        <div class="panel-head category-head-row">
+          <div class="panel-title-group">
+            <span class="step-tag">Step 3</span>
+            <h2 id="cat-heading">Choose Your Quiz Category</h2>
+          </div>
+          <div class="mix-controls">
+            <button type="button" class="chip-btn" id="toggle-mix-mode-btn" aria-pressed="false">🎲 Multi-Mix: OFF</button>
+            <button type="button" class="chip-btn" id="select-all-mix-btn">🌈 All-Topics Mix</button>
+            <button type="button" class="chip-btn accent-outline" id="goto-custom-btn">✨ Create My Own</button>
+          </div>
+        </div>
+
+        <div class="category-grid" id="category-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="launch-bar">
+          <div class="launch-summary">
+            <span class="launch-badge" id="launch-summary-text">💻 Code Quiz • Easy • 15 Questions (1:00)</span>
+            <small class="funny-tip" id="lobby-funny-tip">💡 Pro tip: Read fast, trust your gut, and blame typos on your keyboard!</small>
+          </div>
+          <button type="button" class="btn-primary btn-launch" id="start-quiz-btn">
+            Start Quiz! 🚀
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ACTIVE QUIZ ARENA VIEW -->
+    <section id="view-arena" class="view-panel arena-shell" aria-labelledby="arena-category-label" hidden>
+      <div class="arena-topbar">
+        <div class="arena-badges">
+          <span class="arena-pill" id="arena-category-label">💻 Code Quiz</span>
+          <span class="arena-pill diff-pill" id="arena-diff-badge">Easy</span>
+          <span class="arena-pill level-pill" id="arena-level-badge">Lv. 1</span>
+        </div>
+
+        <div class="arena-timer-wrap">
+          <div class="timer-badge" id="arena-timer-badge" aria-live="off">
+            <span aria-hidden="true">⏱️</span>
+            <span id="arena-timer-text">01:00</span>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" id="quit-quiz-btn">Exit Quiz</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-labels">
+          <span id="arena-progress-text">Question 1 of 15</span>
+          <span class="score-live-pill">✅ Correct: <strong id="arena-correct-count">0</strong></span>
+        </div>
+        <progress id="quiz-progress-bar" max="15" value="1" aria-label="Quiz progress"></progress>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div class="question-top-meta">
+          <span class="q-topic-tag" id="q-topic-tag">💻 Code Quiz</span>
+          <label class="auto-next-toggle">
+            <input type="checkbox" id="auto-next-checkbox" checked>
+            <span>⚡ Fast Auto-Next</span>
+          </label>
+        </div>
+
+        <h2 class="question-text" id="question-text">Loading question...</h2>
+
+        <div class="options-grid" id="options-grid">
+          <!-- Option buttons injected dynamically -->
+        </div>
+
+        <div class="feedback-banner" id="feedback-banner" role="status" aria-live="polite" hidden>
+          <div class="feedback-quip" id="feedback-quip"></div>
+          <p class="feedback-fact" id="feedback-fact"></p>
+          <button type="button" class="btn-primary btn-next-q" id="next-question-btn">Next Question →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- LEADERBOARD VIEW -->
+    <section id="view-leaderboard" class="view-panel" aria-labelledby="lb-heading" hidden>
+      <div class="panel-card">
+        <div class="lb-header">
+          <div>
+            <span class="step-tag">Hall of Fame</span>
+            <h1 id="lb-heading">🏆 QuizFiesta Leaderboard</h1>
+            <p class="muted">Compare scores, finish times, star ratings, and climbing player levels.</p>
+          </div>
+          <div class="lb-filters">
+            <select id="lb-filter-cat" aria-label="Filter leaderboard by category">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="lb-filter-diff" aria-label="Filter leaderboard by difficulty">
+              <option value="all">All Difficulties</option>
+              <option value="easy">Easy</option>
+              <option value="hard">Hard</option>
+              <option value="difficult">Difficult</option>
+            </select>
+            <button type="button" class="btn-secondary" id="lb-refresh-btn">Refresh ↻</button>
+          </div>
+        </div>
+
+        <div class="lb-subtabs" role="tablist" aria-label="Leaderboard views">
+          <button type="button" class="chip-btn is-active" data-lb-tab="runs" role="tab" aria-selected="true">⚡ Top Quiz Runs</button>
+          <button type="button" class="chip-btn" data-lb-tab="players" role="tab" aria-selected="false">👑 Top Level Players</button>
+        </div>
+
+        <div id="lb-runs-panel">
+          <div tabindex="0" role="region" aria-labelledby="lb-runs-caption" class="table-wrapper">
+            <table>
+              <caption id="lb-runs-caption" class="sr-only">Top Quiz Runs Leaderboard</caption>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Quiz</th>
+                  <th>Mode</th>
+                  <th>Score</th>
+                  <th>Time</th>
+                  <th>Stars</th>
+                </tr>
+              </thead>
+              <tbody id="lb-runs-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="lb-players-panel" hidden>
+          <div tabindex="0" role="region" aria-labelledby="lb-players-caption" class="table-wrapper">
+            <table>
+              <caption id="lb-players-caption" class="sr-only">Top Players by Level</caption>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Level &amp; Title</th>
+                  <th>Total XP</th>
+                  <th>Quizzes</th>
+                  <th>Accuracy</th>
+                  <th>Best Stars</th>
+                </tr>
+              </thead>
+              <tbody id="lb-players-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATE CUSTOM QUIZ VIEW -->
+    <section id="view-custom" class="view-panel" aria-labelledby="custom-heading" hidden>
+      <div class="panel-card">
+        <div class="panel-head">
+          <span class="step-tag">DIY Builder</span>
+          <h1 id="custom-heading">✨ Create Your Own Quiz Game</h1>
+        </div>
+        <p class="muted">Create your own custom quiz for solo play or friends! If you add fewer than 15 questions, bonus questions are mixed in smoothly so you always get a full 15–30 question run.</p>
+
+        <form id="custom-quiz-form" class="custom-form">
+          <div class="custom-meta-grid">
+            <label class="field-group">
+              <span>Quiz Title</span>
+              <input type="text" id="custom-name" maxlength="70" placeholder="e.g. Memes &amp; Late-Night Snacks" required>
+            </label>
+            <label class="field-group">
+              <span>Icon Emoji</span>
+              <input type="text" id="custom-emoji" maxlength="8" value="🌟">
+            </label>
+            <label class="field-group">
+              <span>Default Difficulty</span>
+              <select id="custom-difficulty">
+                <option value="easy">Easy 🌱</option>
+                <option value="hard">Hard 🔥</option>
+                <option value="difficult">Difficult 💀</option>
+              </select>
+            </label>
+            <label class="field-group field-span-2">
+              <span>Funny Tagline</span>
+              <input type="text" id="custom-tagline" maxlength="150" placeholder="Only true legends survive this quiz...">
+            </label>
+          </div>
+
+          <div class="custom-questions-header">
+            <h2>Your Custom Questions</h2>
+            <button type="button" class="btn-secondary" id="add-custom-q-btn">+ Add Question</button>
+          </div>
+
+          <div id="custom-questions-list" class="custom-questions-list"></div>
+
+          <div class="custom-submit-row">
+            <span id="custom-form-msg" class="form-msg" role="status" aria-live="polite"></span>
+            <button type="submit" class="btn-primary">Save &amp; Play My Quiz! 🚀</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONGRATULATIONS / LEVEL COMPLETE MODAL DIALOG -->
+  <dialog id="congrats-dialog" class="modal-dialog congrats-dialog" aria-labelledby="congrats-title">
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="dialog-content">
+      <div class="congrats-trophy" aria-hidden="true">🏆</div>
+      <h1 id="congrats-title">Congratulations!</h1>
+      <p class="congrats-main-msg" id="congrats-main-msg">You complete the level! Press Next to enter new level or retry the game.</p>
+      <p class="congrats-funny-verdict" id="congrats-funny-verdict"></p>
+
+      <div class="level-up-banner" id="level-up-banner">
+        <span class="lvl-spark">⬆️ LEVEL UP!</span>
+        <strong id="lvl-transition-text">Level 1 → Level 2</strong>
+        <span class="xp-pill" id="xp-earned-pill">+120 XP</span>
+      </div>
+
+      <div class="results-metrics-grid">
+        <div class="metric-box">
+          <span class="metric-label">Correct Answers</span>
+          <strong class="metric-big" id="res-correct-text">12 / 15 (80%)</strong>
+          <div class="stars-row" id="res-acc-stars" aria-label="Accuracy star rating"></div>
+          <small id="res-acc-label">Accuracy Rate: 4 / 5</small>
+        </div>
+
+        <div class="metric-box">
+          <span class="metric-label">Countdown Speed</span>
+          <strong class="metric-big" id="res-time-text">0:28 / 1:00</strong>
+          <div class="stars-row" id="res-speed-stars" aria-label="Speed star rating"></div>
+          <small id="res-speed-label">Speed Rate: 5 / 5</small>
+        </div>
+
+        <div class="metric-box metric-overall">
+          <span class="metric-label">Overall Rating</span>
+          <strong class="metric-big" id="res-overall-text">4.5 / 5 ⭐</strong>
+          <div class="stars-row" id="res-overall-stars" aria-label="Overall star rating"></div>
+          <small id="res-quiz-meta">Code Quiz • Easy</small>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-primary" id="btn-next-level" autofocus>Next Level → 🚀</button>
+        <button type="button" class="btn-secondary" id="btn-retry-game">Retry Game ↻</button>
+        <button type="button" class="btn-ghost" id="btn-view-lb">Leaderboard 🏆</button>
+        <button type="button" class="btn-ghost" id="btn-close-lobby">Lobby</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PLAYER PROFILE MODAL DIALOG -->
+  <dialog id="profile-dialog" class="modal-dialog profile-dialog" closedby="any" aria-labelledby="profile-dialog-title">
+    <form method="dialog" class="dialog-content" id="profile-form">
+      <div class="profile-dialog-head">
+        <h1 id="profile-dialog-title">Customize Your Player</h1>
+        <button type="submit" value="cancel" class="icon-close-btn" aria-label="Close profile dialog">✕</button>
+      </div>
+
+      <label class="field-group">
+        <span>Player Nickname</span>
+        <input type="text" id="profile-name-input" maxlength="40" required autofocus>
+      </label>
+
+      <div class="avatar-picker-wrap">
+        <span class="field-label">Pick Your Funny Avatar</span>
+        <div class="avatar-grid" id="avatar-grid"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-primary" id="save-profile-btn">Save Player ✨</button>
+        <button type="submit" value="cancel" class="btn-ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  {{ initial_data|json_script:"initial-quiz-data" }}
+  <script src="{% static 'quiz/app.js' %}"></script>
+</body>
+</html>
